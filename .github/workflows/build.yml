@@ -17,21 +17,20 @@ jobs:
           sudo apt update
           sudo apt install -y openjdk-17-jdk wget unzip git curl
 
-      - name: Download AOSP prebuilts (aapt2 source)
+      - name: Download AAPT2 source
         run: |
           mkdir -p aapt2
           cd aapt2
           git clone https://android.googlesource.com/platform/prebuilts/sdk/tools/aapt2
-          cd aapt2
 
       - name: Build AAPT2
         run: |
-          # 예시: prebuilts용 빌드 (NDK 필요시 설치)
-          echo "빌드 스크립트 넣기"
-          # 예: ./gradlew build (NDK ARM64 지정)
+          cd aapt2/aapt2
+          # 여기에 실제 빌드 명령 추가
+          # 예: ./gradlew build
 
       - name: Upload aapt2
         uses: actions/upload-artifact@v3
         with:
           name: aapt2-arm64
-          path: path/to/output/aapt2
+          path: aapt2/aapt2/build/outputs/
