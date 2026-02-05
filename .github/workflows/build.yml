@@ -30,7 +30,7 @@ jobs:
           # 예: ./gradlew build
 
       - name: Upload aapt2
-        uses: actions/upload-artifact@v3
+        uses: actions/upload-artifact@v4
         with:
           name: aapt2-arm64
           path: aapt2/aapt2/build/outputs/
